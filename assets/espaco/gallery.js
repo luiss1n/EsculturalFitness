@@ -3,7 +3,6 @@
   const tabs = [...section.querySelectorAll('[role="tab"]')];
   const panels = [...section.querySelectorAll('[role="tabpanel"]')];
   const video = section.querySelector('video');
-  const videoPlaceholder = section.querySelector('.space-video-empty');
   const dialog = document.querySelector('.space-lightbox');
   const image = dialog.querySelector('.space-lightbox-image');
   const caption = dialog.querySelector('#space-lightbox-caption');
@@ -41,27 +40,20 @@
   section.querySelector('[role="tablist"]').hidden = false;
   selectTab(0);
 
-  // Defina data-video-src no HTML quando o vídeo real estiver disponível.
-  if (video.dataset.videoSrc.trim()) {
-    video.src = video.dataset.videoSrc;
-    video.hidden = false;
-    videoPlaceholder.hidden = true;
-  }
-
   function showPhoto(index) {
     photoIndex = (index + activePhotos.length) % activePhotos.length;
     const photo = activePhotos[photoIndex];
     image.src = photo.href;
     image.alt = photo.querySelector('img').alt;
     caption.textContent = photo.dataset.caption;
-    count.textContent = `${photoIndex + 1} de ${activePhotos.length} · Imagem ilustrativa`;
+    count.textContent = `${photoIndex + 1} de ${activePhotos.length} · Jesuânia, MG`;
   }
 
   photoLinks.forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || typeof dialog.showModal !== 'function') return;
     event.preventDefault();
     opener = link;
-    activePhotos = photoLinks.filter(photo => photo.dataset.galleryGroup === link.dataset.galleryGroup);
+    activePhotos = photoLinks;
     showPhoto(activePhotos.indexOf(link));
     dialog.showModal();
     document.body.classList.add('gallery-open');
